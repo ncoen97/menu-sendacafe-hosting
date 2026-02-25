@@ -1,0 +1,25 @@
+{
+  "name": "menu-sendacafe-hosting",
+  "version": "1.0.0",
+  "description": "Firebase Hosting redirect for Senda Cafe menu PDF",
+  "private": true,
+  "scripts": {
+    "login": "XDG_CONFIG_HOME=.firebase-config FIREBASE_SKIP_UPDATE_CHECK=true FIREBASE_TOOLS_DISABLE_UPDATE_CHECK=1 NO_UPDATE_NOTIFIER=1 npx firebase login",
+    "deploy": "XDG_CONFIG_HOME=.firebase-config FIREBASE_SKIP_UPDATE_CHECK=true FIREBASE_TOOLS_DISABLE_UPDATE_CHECK=1 NO_UPDATE_NOTIFIER=1 npx firebase deploy --only hosting",
+    "check": "bash scripts/check.sh",
+    "set:drive-id": "bash scripts/set-drive-id.sh"
+  },
+  "keywords": [
+    "firebase",
+    "hosting",
+    "redirect",
+    "qr"
+  ],
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "firebase-tools": "^13.35.1"
+  }
+}
