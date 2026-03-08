@@ -1,12 +1,13 @@
 {
   "hosting": {
     "public": "public",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ],
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "redirects": [
+      {
+        "source": "/sendagastos",
+        "destination": "https://script.google.com/macros/s/AKfycbyPxEClc-JaQFEZBeI7UzoKTtcD0ZUZhfjEiglAnvzbb0g0lehmdV47qxTMXtk5ER2x/exec",
+        "type": 302
+      },
       {
         "source": "/",
         "destination": "https://drive.google.com/file/d/1FrONdAeCYLKp_zwoqmcRj8rjZsY7M35T/view",
