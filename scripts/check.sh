@@ -15,6 +15,7 @@ fi
 
 BASE_URL="https://${PROJECT_ID}.web.app"
 MISSING_PATH="/__codex_missing_${RANDOM}_${RANDOM}__"
+REVIEW_URL="https://script.google.com/macros/s/AKfycbyPxEClc-JaQFEZBeI7UzoKTtcD0ZUZhfjEiglAnvzbb0g0lehmdV47qxTMXtk5ER2x/exec?page=review"
 
 echo "Checking ${BASE_URL}"
 
@@ -28,6 +29,19 @@ fi
 
 if [[ ! "$ROOT_LOCATION" =~ ^https://drive\.google\.com/file/d/[A-Za-z0-9_-]+/view([/?#].*)?$ ]]; then
   echo "error: / location header is not a valid Drive file URL: ${ROOT_LOCATION}"
+  exit 1
+fi
+
+REVIEW_STATUS="$(curl -sS -o /dev/null -w "%{http_code}" "${BASE_URL}/review")"
+REVIEW_LOCATION="$(curl -sSI "${BASE_URL}/review" | awk -F': ' 'tolower($1) == "location" {print $2}' | tr -d '\r' | tail -n1)"
+
+if [[ "$REVIEW_STATUS" != "302" ]]; then
+  echo "error: /review expected HTTP 302, got ${REVIEW_STATUS}"
+  exit 1
+fi
+
+if [[ "$REVIEW_LOCATION" != "$REVIEW_URL" ]]; then
+  echo "error: /review location header mismatch: ${REVIEW_LOCATION}"
   exit 1
 fi
 

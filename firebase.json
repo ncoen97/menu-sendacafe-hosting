@@ -4,6 +4,11 @@
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "redirects": [
       {
+        "source": "/review",
+        "destination": "https://script.google.com/macros/s/AKfycbyPxEClc-JaQFEZBeI7UzoKTtcD0ZUZhfjEiglAnvzbb0g0lehmdV47qxTMXtk5ER2x/exec?page=review",
+        "type": 302
+      },
+      {
         "source": "/sendagastos",
         "destination": "https://script.google.com/macros/s/AKfycbyPxEClc-JaQFEZBeI7UzoKTtcD0ZUZhfjEiglAnvzbb0g0lehmdV47qxTMXtk5ER2x/exec",
         "type": 302
